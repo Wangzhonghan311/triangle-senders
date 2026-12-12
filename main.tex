@@ -1,0 +1,436 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=161mm,height=240mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{Positive signal senders for triangles\\in graphs without four-cliques}
+\author{Zhonghan Wang (project maintainer)}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A positive signal sender for triangles is a graph in which one can
+colour the edges red and blue without creating a monochromatic triangle,
+but two specified edges always receive the same colour. We prove that
+in every \(K_4\)-free graph of order at most 18, any two distinct edges
+can be given different colours while avoiding monochromatic triangles.
+Thus a \(K_4\)-free positive signal sender has at least 19 vertices,
+even for adjacent edges. A certificate of colourings on nine vertices
+reduces the proof to seven exceptional graphs.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs are finite and simple. Call a red--blue colouring of the edges
+\emph{valid} if no triangle is monochromatic. Two distinct edges, called
+\emph{terminals}, are \emph{separated} if they receive different colours.
+A \emph{positive signal sender} for two colours and triangles has a valid
+colouring and admits none separating its terminals. Signal senders go
+back to Burr, Erd\H{o}s and Lov\'asz~\cite{BEL}. We use the convention of
+Liebenau~\cite[Definition 5.2.4]{Liebenau}, which allows adjacent terminals.
+
+\begin{theorem}\label{thm}
+Let \(G\) be a \(K_4\)-free graph on at most \(18\) vertices. For any two
+distinct edges of \(G\) there is a valid colouring separating them.
+\end{theorem}
+
+In particular, a \(K_4\)-free positive signal sender has order at least
+\(19\). The theorem prescribes the two colours in either order, by
+interchanging red and blue. Existence of a valid colouring alone follows
+in this range from the bound \(F_e(3,3;4)\ge 21\) of Bikov and
+Nenov~\cite{BN}. Here \(F_e(3,3;4)\) is the least order of a \(K_4\)-free
+graph with no valid colouring. We do not use that bound. We discuss an
+application to a particular construction of such graphs in
+Section~\ref{gluing}.
+
+The main step is to colour the graph outside a closed neighbourhood in
+a way that extends over \emph{every} compatible set of edges between the
+two parts. A choice of one endpoint of each red edge controls the
+extension. This allows us to compare colours without enumerating the
+original graphs of order \(18\).
+
+\section{The choice of a centre}
+
+Suppose the theorem fails and choose a counterexample \(G\) of minimum
+order with its two terminals. Let \(T\) be their set of endpoints. Call
+vertices outside \(T\) \emph{internal}. For an internal vertex \(v\), write
+\[
+ H=G[N(v)], \qquad O=G[V(G)\setminus (N(v)\cup\{v\})].
+\]
+We call \(H\) the link and \(O\) the outer graph of \(v\). We also use
+\(H\) and \(O\) for their vertex sets. The link is triangle-free since
+\(G\) is \(K_4\)-free.
+
+\begin{lemma}\label{degree}
+Every cut of \(H\) leaves at least two edges uncut. In particular,
+\(d(v)\ge 8\). If \(d(v)=8\), then \(H\) contains no \(K_{3,3}\).
+\end{lemma}
+
+\begin{proof}
+By minimality, \(G-v\) has a valid separating colouring. Colour the
+edges from \(v\) to one side of a cut red and those to the other side
+blue. A monochromatic triangle through \(v\) would use an uncut edge.
+If there is just one such edge, choose the orientation of the cut so
+that its two spokes have the opposite colour. This proves the first
+assertion.
+
+To see the degree bound, let \(L\) be triangle-free of order at most
+seven. If \(\Delta(L)\le 2\), its paths and cycles include at most one
+odd cycle, so a cut misses at most one edge. Otherwise choose a vertex
+\(u\) of maximum degree. Put the independent set \(N_L(u)\) on one side
+and the remaining vertices on the other. Only the at most three
+non-neighbours of \(u\) distinct from \(u\) can contribute uncut edges.
+If they contribute two or more, they induce a path of length two and
+\(d_L(u)=3\). Moving the middle vertex to the first side leaves at most
+one uncut edge, since its degree is at most three.
+
+Finally, in an eight-vertex triangle-free graph containing \(K_{3,3}\),
+each of the two extra vertices has neighbours in at most one of its
+parts. Extend the bipartition to cut all edges except possibly the edge
+between these two vertices.
+\end{proof}
+
+We shall use the following set \(W\) of internal vertices as centres.
+\begin{itemize}
+\item For disjoint terminals, \(W\) consists of internal vertices missing at least
+one vertex of \(T\).
+\item For adjacent terminals \(ab,ac\), \(W\) consists of internal vertices missing
+at least one of \(b,c\).
+\end{itemize}
+Here a vertex misses another if they are nonadjacent. For every \(v\in W\)
+we have \(|O|\le 18-1-8=9\). At most one terminal lies in \(H\), and
+if both terminals join \(H\) to \(O\) they have different endpoints
+in \(O\). Indeed, a shared outer endpoint would have to be \(a\), with
+both \(b,c\) in \(H\). These are the only two restrictions we impose on
+terminal positions. In particular, an outer edge may meet another outer edge or a cross edge.
+
+\section{Extending an outer colouring}
+
+A \emph{scheme} on \(O\) consists of a valid colouring of \(O\) and a
+choice of one endpoint, called its \emph{pivot}, for each red edge.
+We impose two conditions.
+\begin{enumerate}
+\item No vertex is a pivot twice.
+\item If \(xz\) is blue and \(x,z\) are pivots of \(xy,zw\), respectively,
+then \(O[\{x,y,z,w\}]\) contains a triangle. We allow \(y=w\).
+\end{enumerate}
+
+\begin{lemma}\label{lift}
+Every scheme extends to a valid colouring of \(G\). Colour \(H\) blue
+and all edges at \(v\) red. Colour a cross edge \(hx\), with \(h\in H\)
+and \(x\in O\), blue precisely when \(x\) is the pivot of a red edge
+\(xy\) and \(h\) is adjacent to \(y\).
+\end{lemma}
+
+\begin{proof}
+Triangles through \(v\) have a blue base and two red spokes. A triangle
+on a red outer edge and a vertex of \(H\) has a blue cross edge at the
+pivot. For a blue outer edge \(xz\), two blue cross edges from \(h\)
+would put all of \(x,y,z,w\) in \(N(h)\) in condition 2, giving a
+\(K_4\). Finally, if a blue edge of \(H\) has both ends joined in blue
+to \(x\), both ends see the other endpoint of the unique red edge
+assigned to \(x\). The four vertices form a \(K_4\).
+\end{proof}
+
+For any vertex \(u\) put \(N_O(u)=N(u)\cap O\). The \emph{type} of a
+cross edge \(hx\) is
+\[
+ (x,S), \qquad S=N_O(h)\cap N_O(x).
+\]
+The set \(S\) is independent, since an edge inside \(S\) completes a
+\(K_4\) with \(hx\). By Lemma~\ref{lift} the type is
+blue precisely when the red edge assigned to \(x\) goes to \(S\).
+
+There is one useful freedom. If \(S=\emptyset\) and a scheme leaves
+\(x\) unused as a pivot, all cross edges at \(x\) are red. We can turn
+\(hx\) blue alone. There is no triangle on \(hx\) with a second outer
+vertex, and a triangle on \(hx\) with a second link vertex retains a
+red cross edge. Use the original colouring if it separates the terminals,
+and otherwise make this change. Thus we may omit this type from all
+comparisons as soon as one such scheme is available.
+
+\section{The finite calculation}\label{finite}
+
+For a nonempty list of schemes form a column of colours across the list
+for each of the following objects.
+\begin{itemize}
+\item One symbol for an edge of \(H\), always blue.
+\item Each edge of \(O\), with its colour in the scheme.
+\item Each type \((x,S)\) with \(S\subseteq N_O(x)\) independent, subject
+to the omission just proved.
+\end{itemize}
+Compare the columns of every pair of distinct objects, except two
+cross types with the same outer endpoint. A \emph{collision}
+is a compared pair with identical colour columns. A difference in any
+row gives a separating colouring by Lemma~\ref{lift}. Some pairs might
+never occur together in a host graph, which only adds comparisons.
+
+\begin{lemma}[Certificate]\label{cert}
+For every \(K_4\)-free graph \(O\) of order nine other than \(K_{3,3,3}\),
+there is a nonempty list of schemes with the following properties.
+\begin{enumerate}
+\item If there is a collision, \(O\) has no isolated vertex and the
+collision is between two cross types \((x,A),(y,B)\) with \(x\ne y\).
+\item If \(A\subseteq\{y\}\) and \(B\subseteq\{x\}\) in a collision,
+then \(A=B=\emptyset\).
+\item Suppose a collision has \(A=B=C\ne\emptyset\). Give each vertex of
+\(D=O\setminus(\{x,y\}\cup C)\) the two bits recording adjacency to
+\(x,y\), in that order. The vertices with bits \(00\) form a clique.
+There is an independent triple in \(D\) with the same bits on all three
+vertices, one of which misses a vertex of \(C\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Verification]
+The file \texttt{evidence/schemes9.txt.gz} has one record per graph. Each
+uncompressed line gives nine decimal adjacency masks on \(0,\ldots,8\)
+(bit \(j\) denotes vertex \(j\)), a count \(q\) and \(q\) words of nine
+digits. Digit \(0\) at position \(i\), counted from zero, leaves \(i\)
+unused. Digit \(j+1\) makes \(i\) the pivot of \(ij\). These assignments
+specify all the red edges.
+
+\emph{Coverage.}
+The verifier checks symmetry, absence of loops and triangle-freeness
+of each neighbourhood. For each vertex it sorts the degrees of its
+neighbours into a multiset, encoded by multiplicities in base \(16\).
+It orders vertices by these codes, tries every ordering within ties
+and takes the least lower triangular adjacency word. These codes are
+isomorphism invariants. Equal words identify isomorphic graphs, and
+every isomorphism preserves the allowed orderings. The number of
+orderings attaining the minimum is therefore \(|\operatorname{Aut}(O)|\),
+since any one such ordering is taken to every other by a unique
+automorphism. Repeated minima from different records are rejected.
+
+Obtain lists \(\mathcal L_n\) for \(0\le n\le 9\) by deleting \(9-n\)
+isolates from each record having enough of them. Each record contributes
+once to each eligible list. Padding back proves distinctness. For a graph
+\(J\) of order \(n\), put
+\[
+ w(J)=\frac{n!}{|\operatorname{Aut}(J)|},\qquad
+ b(J)=\#\{U\subseteq V(J): J[U]\text{ is triangle-free}\}.
+\]
+The verifier tests all subsets, including the empty set. Deleting \(r\)
+of \(t\) isolates multiplies the automorphism count by \((t-r)!/t!\)
+and divides \(b\) by \(2^r\). Starting with the empty graph, the verifier
+checks for \(1\le n\le 9\) that
+\[
+ \sum_{J\in\mathcal L_n}w(J)
+   =\sum_{I\in\mathcal L_{n-1}} w(I)b(I).
+\]
+If the preceding list is complete, the right side counts all labelled
+\(K_4\)-free graphs on \(\{1,\ldots,n\}\) exactly once. The neighbours of
+vertex \(n\) must induce a triangle-free graph, and every such choice
+works. The left side counts disjoint orbits of valid graphs, so equality
+proves completeness by induction. The last two lists have \(6\,431\)
+and \(103\,164\) classes, accounting for \(147\,141\,138\) and
+\(26\,444\,063\,268\) labelled graphs, respectively.
+
+\emph{Schemes and comparisons.}
+The only record with \(q=0\) has all degrees six and equal open
+neighbourhoods for nonadjacent vertices. This partitions the vertices
+into three independent triples with all edges between them. For each
+of the \(3\,229\,561\) words in the other records the verifier checks
+that every assignment is an edge, no edge is assigned twice, both
+colour classes are triangle-free, and condition 2 holds for every blue
+edge joining pivots. Condition 1 is built into the word.
+
+There are at most 51 words per graph. Each colour column fits in a
+64-bit integer, with one bit per word and \(1\) for blue.
+For an outer edge \(xy\) the bit is \(1\) if neither endpoint claims
+\(xy\). For \((x,S)\) the bit is \(1\) if the digit at \(x\) names a
+vertex of \(S\). The verifier enumerates every independent subset of
+each neighbourhood and examines all pairs in each block of equal
+columns, with the sole pair exclusion above. It checks assertions 1
+and 2 directly. For assertion 3 it tests all pairs in the \(00\) class
+and searches all three-element subsets of each bit class for the
+specified triple.
+
+For example, in record \(2\,136\) the outer edge \(\{2,4\}\) meets a
+cross edge of type \((2,\{6,7,8\})\). In the word \texttt{467635000},
+vertex \(4\) claims \(\{2,4\}\), making it red, while vertex \(2\)
+claims \(\{2,6\}\), making the cross edge blue. Without this word the
+two columns agree on all other \(37\) rows.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Record number & Collisions & With \(A=B\ne\emptyset\)\\
+\midrule
+\(2\,077\)   & 3 & 0\\
+\(10\,548\)  & 1 & 0\\
+\(30\,148\)  & 33 & 6\\
+\(37\,717\)  & 1 & 0\\
+\(37\,730\)  & 1 & 1\\
+\(37\,736\)  & 1 & 1\\
+\midrule
+Total & 40 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table lists every record with collisions, numbering lines from
+one. Record \(10\,540\) is \(K_{3,3,3}\). The other \(103\,157\)
+records separate every required pair. The calculation uses only the
+supplied words and does not require the search for schemes to be
+exhaustive. To reproduce it, run \texttt{./verify\_schemes.sh} to compile
+and execute \texttt{src/check\_senders.cpp}.
+\end{proof}
+
+If \(|O|<9\), add isolates to reach order nine. The new graph has a
+scheme list without collisions. Restriction preserves all scheme
+conditions, cross types and colours on the original vertices. Thus
+every centre in \(W\) has \(|O|=9\) in our counterexample, forcing
+\(|V(G)|=18\) and \(d(v)=8\) whenever such a centre exists.
+
+\section{Resolving the exceptions}
+
+Suppose \(O=K_{3,3,3}\) at some \(v\in W\). Any member of \(W\) in
+\(O\) would have degree eight and its link would contain the
+\(K_{3,3}\) on the other two parts, contrary to Lemma~\ref{degree}.
+Yet \(O\) must contain a member of \(W\).
+For disjoint terminals, at least five vertices of \(O\) are internal.
+Those outside \(W\) see all of \(T\) and hence form an independent
+set, since two adjacent ones would form a \(K_4\) with a terminal.
+There are at most three of them in \(O\). For adjacent terminals,
+suppose by symmetry that \(v\) misses \(b\). The two other vertices in
+the part of \(b\) miss \(b\), so neither is \(a\) and at most one is
+\(c\). At least one is internal and belongs to \(W\).
+
+Consequently, at every \(v\in W\) a valid colouring exists by
+Lemma~\ref{lift}, and both terminals must be cross edges with different
+outer endpoints by Lemma~\ref{cert}. Otherwise we would have a
+separating colouring.
+
+\subsection{Adjacent terminals}
+
+Let the terminals be \(ab,ac\). For each \(v\in W\), the common
+endpoint \(a\) must be in the link, since the outer endpoints differ.
+Thus \(v\) sees \(a\) and misses both \(b,c\). Every other internal
+vertex sees both \(b,c\). It follows, even if \(W\) is empty, that
+\[
+ P=N(b)\setminus\{c\}=N(c)\setminus\{b\},\qquad
+ Q=V(G)\setminus(P\cup\{b,c\})\subseteq N(a).
+\]
+Here \(a\in P\). Both \(P\) and \(Q\) induce triangle-free graphs,
+being contained in neighbourhoods.
+
+Colour edges within either set blue and those between the sets red.
+Colour every edge incident with \(b\) or \(c\) red except for \(ac\)
+and, if present, \(bc\), which are blue. Any triangle in \(P\cup Q\)
+meets both sets and has both colours. A triangle through just one of
+\(b,c\) has a blue edge in \(P\) and at least one red edge to that
+vertex. A triangle through both contains the blue edge \(bc\) and a
+red edge from \(b\) to \(P\). This separates \(ab\) from \(ac\).
+
+\subsection{Disjoint terminals}
+
+Put \(X=V(G)\setminus(T\cup W)\). If \(V(G)=T\), take a path on
+these four vertices with one terminal as its middle edge and the
+endpoints of the other as its ends. Colour the path red and its
+complement blue in the complete graph, then restrict to \(G\).
+Both colour classes are paths before restriction. Hence an internal
+vertex exists. The set \(X\) is independent because each member sees all of \(T\).
+Thus \(W=\emptyset\) would
+give every internal vertex degree four, contradicting Lemma~\ref{degree}.
+
+Fix \(v\in W\) and write the terminals as \(hx,ky\) with \(h,k\in H\)
+and \(x,y\in O\). Let
+\[
+ A=N_O(h)\cap N_O(x),\qquad B=N_O(k)\cap N_O(y).
+\]
+Their types collide. Every member of \(W\), used in turn as centre,
+sees exactly one endpoint of each terminal.
+
+\paragraph{Case \(X=\emptyset\).}
+Each terminal lies in a triangle. Otherwise in a valid colouring we
+could change that terminal alone if necessary. No such triangle uses
+a vertex of \(W\), so both lie in \(T\). They are distinct since the
+terminals are disjoint. Two distinct triangles on four vertices have
+five edges in their union. Thus \(G[T]\) is a diamond, a \(K_4\)
+with one edge missing.
+
+Now \(A\subseteq\{y\}\) and \(B\subseteq\{x\}\), so both are empty
+by Lemma~\ref{cert}. If \(xy\) were present, at least one of \(hy,kx\)
+would also be present, a contradiction. Hence \(xy\) is the unique
+missing edge. Applied at every centre, this shows that neither \(x\)
+nor \(y\) has a neighbour outside \(T\). In a valid colouring, recolour
+the two edges at \(x\) with different colours, choosing the colour
+of \(hx\) opposite to that of \(ky\). Every triangle affected uses
+both edges at \(x\), proving separation.
+
+\paragraph{Case \(X\ne\emptyset\).}
+As \(T\) lies in the neighbourhood of each member of \(X\), it
+induces a triangle-free graph. No vertex of \(W\) sees a whole
+terminal, so \(A=B=X\cap O\). Suppose this set \(C\) is nonempty.
+Then \(D\) in Lemma~\ref{cert} consists precisely of \(W\cap O\).
+For a vertex of \(D\), the two bits specify which endpoint of each
+terminal it sees. The bits \(00\) mean that it agrees with \(v\)
+on both choices.
+
+Take the independent triple given by Lemma~\ref{cert} and make its
+member missing a vertex of \(C\) the new centre. The new outer graph
+still contains a member of \(X\), so the common set for the new
+collision is nonempty. The other two members of the triple are in
+the new outer graph by independence. They agree with the new centre
+on both choices and hence have bits \(00\) in its coordinates. They
+are nonadjacent, contrary to the clique condition of Lemma~\ref{cert}.
+
+Thus \(X\cap O=\emptyset\) at every centre. Every member of \(X\)
+has neighbourhood \(V(G)\setminus X\), so \(G-X\) is triangle-free.
+Colour \(G-X\) blue except for one red terminal. Fix one endpoint of
+this red terminal. From each vertex of \(X\) colour the edge to that
+endpoint blue and all other edges red. Each triangle meets \(X\)
+in exactly one vertex. At that vertex there is only one blue edge,
+and a triangle on the red terminal uses that edge. Hence this
+colouring is valid and separates the terminals. This proves Theorem~\ref{thm}.\hfill\qedsymbol
+
+\section{A six-copy construction}\label{gluing}
+
+Suppose a \(K_4\)-free positive signal sender of order \(n\) has
+disjoint terminals. Start with a triangle with edges \(t_1,t_2,t_3\)
+and four pairwise disjoint edges \(e_0,e_1,e_2,e_3\) off the triangle.
+For each \(i=1,2,3\) attach one copy of the sender with terminals
+\(e_0,e_i\) and another with terminals \(e_i,t_i\), using fresh
+internal vertices each time. A valid colouring would give all three
+triangle edges the colour of \(e_0\), which is impossible.
+
+Two distinct copies meet in at most a vertex or a common terminal
+edge. Each copy is induced, so a clique containing an internal vertex
+lies in one copy. Among the eleven starting vertices, a clique meets at most
+one of \(e_1,e_2,e_3\), and no vertex of \(e_0\) sees the triangle.
+If it meets \(e_i\) for \(i>0\), its remaining vertices lie on
+\(e_0\) or on \(t_i\), never on both. Thus any possible four-clique
+would lie in one copy. The construction is \(K_4\)-free and has order
+\[
+ 11+6(n-4)=6n-13\ge 6\cdot19-13=101.
+\]
+This lower bound applies only to the order produced by this gluing.
+It does not imply \(F_e(3,3;4)\ge 101\).
+
+\paragraph{Contributions.} AI systems assisted with proof development, implementation and testing. Codex drafted this manuscript. The computational evidence accompanies this preprint. It has not been peer reviewed.
+
+\begin{thebibliography}{9}
+
+\bibitem{BN}
+A.~Bikov and N.~Nenov,
+On the independence number of \((3,3)\)-Ramsey graphs and the
+Folkman number \(F_e(3,3;4)\),
+\emph{Australas. J. Combin.} \textbf{77} (2020), 35--50.
+
+\bibitem{BEL}
+S.~A. Burr, P.~Erd\H{o}s and L.~Lov\'asz,
+On graphs of Ramsey type,
+\emph{Ars Combin.} \textbf{1} (1976), 167--190.
+
+\bibitem{Liebenau}
+A.~Liebenau, \emph{Orientation Games and Minimal Ramsey Graphs},
+Ph.D. thesis, Freie Universit\"at Berlin, 2014, p.~74,
+doi:10.17169/refubium-8132.
+\end{thebibliography}
+\end{document}

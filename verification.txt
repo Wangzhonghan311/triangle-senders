@@ -1,0 +1,25 @@
+Links: 133501 labelled triangle-free graphs of order 7, all defects <= 1
+line 2077 cross pairs=3 equal nonempty=0
+line 10540 K333 (no rows)
+line 10548 cross pairs=1 equal nonempty=0
+line 30148 cross pairs=33 equal nonempty=6
+line 37717 cross pairs=1 equal nonempty=0
+line 37730 cross pairs=1 equal nonempty=1
+line 37736 cross pairs=1 equal nonempty=1
+n=0 classes=1 labeled=1 labeled extensions=1
+n=1 classes=1 labeled=1 labeled extensions=2
+n=2 classes=2 labeled=2 labeled extensions=8
+n=3 classes=4 labeled=8 labeled extensions=63
+n=4 classes=10 labeled=63 labeled extensions=958
+n=5 classes=29 labeled=958 labeled extensions=27626
+n=6 classes=120 labeled=27626 labeled extensions=1486597
+n=7 classes=685 labeled=1486597 labeled extensions=147141138
+n=8 classes=6431 labeled=147141138 labeled extensions=26444063268
+n=9 classes=103164 labeled=26444063268 labeled extensions=8529223076239
+Checked 3229561 explicit schemes. K333=1 other exceptions=6 cross pairs=40 equal nonempty cases=8
+Patch line 2136: 37 -> 38, collisions 1 -> 0, neighbourhoods 256, adjacent pairs 25183
+Patch line 10543: 46 -> 48, collisions 3 -> 0, neighbourhoods 183, adjacent pairs 14044
+Patch line 37738: 45 -> 48, collisions 3 -> 0, neighbourhoods 197, adjacent pairs 15438
+Recovered original uncompressed SHA-256: 6a8a27ced64ff9aebd533077bdbe6e63e43fe2b2eabd48b2b4c44a526ff8cfc9
+Mutant (467635000 -> 465660000): REJECT line 2136 unresolved non-cross comparison
+PASS: complete replay and negative control
