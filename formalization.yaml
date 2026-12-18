@@ -1,0 +1,52 @@
+version: v0.4
+project:
+  name: Positive signal senders for triangles in graphs without four-cliques
+  description: Every simple graph of order at most eighteen without a four-clique admits a red-blue edge colouring separating any two given distinct edges and avoiding all monochromatic triangles. This includes adjacent edges. Consequently every four-clique-free positive triangle sender has at least nineteen vertices. A six-copy construction from a sender with disjoint terminals produces a four-clique-free Ramsey graph on at least 101 vertices.
+  authors: [Zhonghan Wang]
+  responsible_maintainers: [Zhonghan Wang]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D10, 05C55]
+sources:
+- title: Positive signal senders for triangles in graphs without four-cliques
+  authors: [Zhonghan Wang]
+  type: paper
+  location: https://github.com/Wangzhonghan311/triangle-senders/blob/f53cdda9c1dfe157ce4acb4268d3e8ed2e931ec4/main.tex
+  relationship: formalizes
+  note: Version 1.1.0, 12 December 2026. The formal proof uses a different counting argument after the centre lift. The scheme data are repacked from the accompanying corrected certificate.
+  license: CC-BY-4.0
+status:
+  scope: The main theorem, the lower bound for positive senders, and the six-copy construction for disjoint terminals. The numerical lower bound 101 concerns only graphs built by this construction.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: manual
+    tool_setup: Project direction, maintenance of the source preprint, and request for Lean verification.
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean design and proof, revised counting argument, certificate conversion and kernel verification, tests, and documentation.
+  notes: The original manuscript records AI assistance with proof development, implementation and testing, and Codex drafting. The generated natural-number literals are untrusted proof inputs.
+fidelity:
+  divergences: The proof uses an endpoint-centre recolouring and a counting contradiction. It consequently needs fewer scheme comparisons. It proves coverage by adjoining a vertex to an isolated slot, without using orbit sizes. Standalone statement placeholders are confined to Challenge.
+review:
+  status: self-assessed
+  notes: Local checks. The source preprint has not been peer reviewed.
+alignment:
+  namespace: TriangleSenders
+  statements:
+  - source: Theorem 1
+    lean: TriangleSenders.separate
+    module: Solution
+    status: proved
+  - source: Consequence of Theorem 1
+    lean: TriangleSenders.sender_order
+    module: Solution
+    status: proved
+  - source: Section 6
+    lean: TriangleSenders.six_copies
+    module: Solution
+    status: proved
+acknowledgements: Lean 4 and Mathlib.

@@ -1,0 +1,23 @@
+name = "triangle_senders"
+version = "1.0.0"
+defaultTargets = ["Solution", "Challenge", "Audit"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "4ff82958b7858075a295783dd7afde928a214438"
+
+[[lean_lib]]
+name = "TriangleSenders"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Audit"

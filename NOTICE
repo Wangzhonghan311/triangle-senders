@@ -1,0 +1,11 @@
+Positive signal senders for triangles in graphs without four-cliques
+
+The graph and pivot data derive from the corrected v1.1.0 certificate
+published by Zhonghan Wang (project maintainer), 12 December 2026.
+The source preprint and data are licensed under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+https://github.com/Wangzhonghan311/triangle-senders/tree/f53cdda9c1dfe157ce4acb4268d3e8ed2e931ec4
+
+The graphs and witnesses have been reordered, relabelled and packed as
+integer masks for kernel verification. Extra extension and routing data,
+the revised proof and Lean implementation accompany this representation.
